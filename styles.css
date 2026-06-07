@@ -4,8 +4,8 @@
     font-style: normal;
     font-weight: normal;
     font-display: swap;
-    src: url('https://jazzisdeadfestival.it/wp-content/uploads/2026/01/ApfelGrotezk-Mittel.woff2') format('woff2'),
-         url('https://jazzisdeadfestival.it/wp-content/uploads/2026/01/ApfelGrotezk-Mittel.woff') format('woff');
+    src: url('./fonts/ApfelGrotezk-Mittel.woff2') format('woff2'),
+         url('./fonts/ApfelGrotezk-Mittel.woff') format('woff');
 }
 
 @font-face {
@@ -13,8 +13,8 @@
     font-style: normal;
     font-weight: normal;
     font-display: swap;
-    src: url('https://jazzisdeadfestival.it/wp-content/uploads/2026/01/BiancoSerifTrial-Regular.woff2') format('woff2'),
-         url('https://jazzisdeadfestival.it/wp-content/uploads/2026/01/BiancoSerifTrial-Regular.woff') format('woff');
+    src: url('./fonts/BiancoSerifTrial-Regular.woff2') format('woff2'),
+         url('./fonts/BiancoSerifTrial-Regular.woff') format('woff');
 }
 
 :root {
@@ -62,7 +62,7 @@ h1, h2, h3, h4, h5, h6 {
 /* ===== HEADER ===== */
 .header {
     background: var(--text-dark);
-    border-bottom: 2px solid white;
+    border-bottom: 0px solid white;
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -88,10 +88,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .logo-circle {
-    width: 28px;
-    height: 28px;
-    background: var(--primary-color);
-    border-radius: 50%;
+    width: 48px;
+    height: 48px;
+    background: url('media/JID-logo-white.png') no-repeat center;
+    background-size: contain;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -122,10 +122,10 @@ h1, h2, h3, h4, h5, h6 {
 
 /* ===== HERO ===== */
 .hero {
-    background-image: url("https://jazzisdeadfestival.it/wp-content/uploads/2026/03/JID_DAY1_FabianaAmato-315.jpg");
-    background-size: cover;
+    background-image: url('media/JID26-–-CORVO-03.png');
+    background-size: relative;
     background-position: center;
-    background-color: var(--text-dark);
+    background-color: var(--secondary-color);
     position: relative;
     padding: calc(var(--spacing-unit) * 8) 0;
     text-align: center;
@@ -163,7 +163,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .hero-title span {
     display: block;
-    color: var(--primary-color);
+    color: white;
 }
 
 .hero-subtitle {
@@ -228,8 +228,16 @@ h1, h2, h3, h4, h5, h6 {
 
 .cards-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    /* Default to 1 column for smaller screens */
+    grid-template-columns: 1fr; 
     gap: calc(var(--spacing-unit) * 2);
+}
+
+/* Switch to exactly 2 columns once the container is wide enough */
+@media (min-width: 600px) { /* Roughly 280px + 280px + gap */
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .card {
@@ -266,15 +274,15 @@ h1, h2, h3, h4, h5, h6 {
 /* ===== PRINCIPLES ===== */
 .principles {
     padding: calc(var(--spacing-unit) * 8) 0;
-    background: var(--secondary-color);
-    color: white;
+    background: var(--tertiary-color);
+    color: var(--text-dark);
 }
 
 .principles h2 {
     font-size: 3.6em;
     margin-bottom: calc(var(--spacing-unit) * 4);
     text-align: center;
-    color: white;
+    color: var(--text-dark);
 }
 
 .principles-grid {
@@ -297,18 +305,25 @@ h1, h2, h3, h4, h5, h6 {
 .principle h3 {
     font-size: 1.8rem;
     margin-bottom: calc(var(--spacing-unit) * 1);
-    color: white;
+    color: var(--text-dark);
 }
 
 .principle p {
     font-family: var(--font-secondary);
-    color: white;
+    color: var(--text-dark);
     font-size: 1.2rem;
 }
 
 /* ===== PAGE SECTIONS ===== */
 .page-hero {
-    background-image: url("https://jazzisdeadfestival.it/wp-content/uploads/2026/03/DJI_0124-3.webp");
+    /* 1. Definiamo i valori di default se non viene specificato nulla nell'HTML */
+    --hero-bg-image: url("media/JID26-–-CORVO-03.png"); /* Un'immagine di fallback */
+    --hero-bg-color: #222222; /* Un colore scuro di fallback */
+
+    /* 2. Applichiamo le variabili allo sfondo (colore + immagine) */
+    background-image: var(--hero-bg-image);
+    background-color: var(--hero-bg-color);
+    
     background-size: cover;
     background-position: center;
     position: relative;
@@ -368,7 +383,7 @@ h1, h2, h3, h4, h5, h6 {
     font-size: 2rem;
     margin-top: calc(var(--spacing-unit) * 3);
     margin-bottom: calc(var(--spacing-unit) * 1.5);
-    color: var(--primary-color);
+    color: var(--text-dark);
 }
 
 .page-content p {
@@ -428,12 +443,12 @@ h1, h2, h3, h4, h5, h6 {
     content: "→";
     position: absolute;
     left: 0;
-    color: var(--primary-color);
+    color: var(--text-dark);
     font-weight: bold;
     font-size: 1.4rem;
 }
 
-.warning-box {
+.info-box {
     background: var(--text-dark);
     border: none;
     color: white;
@@ -442,7 +457,7 @@ h1, h2, h3, h4, h5, h6 {
     margin: calc(var(--spacing-unit) * 3) 0;
 }
 
-.warning-box strong {
+.info-box strong {
     color: var(--primary-color);
     font-family: var(--font-family);
     font-size: 1.4rem;
@@ -451,8 +466,8 @@ h1, h2, h3, h4, h5, h6 {
     margin-bottom: 0.5rem;
 }
 
-.info-box {
-    background: white;
+.warning-box {
+    background: var(--primary-color);
     border: 1px solid var(--text-dark);
     color: var(--text-dark);
     padding: calc(var(--spacing-unit) * 2);
@@ -460,8 +475,8 @@ h1, h2, h3, h4, h5, h6 {
     margin: calc(var(--spacing-unit) * 3) 0;
 }
 
-.info-box strong {
-    color: var(--secondary-color);
+.warning-box strong {
+    color: var(--text-dark);
     font-family: var(--font-family);
     font-size: 1.4rem;
     text-transform: uppercase;

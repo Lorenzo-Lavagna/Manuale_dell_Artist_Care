@@ -1,0 +1,564 @@
+/* ===== CUSTOM FONTS ===== */
+@font-face {
+    font-family: 'Apfel mittel';
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+    src: url('./fonts/ApfelGrotezk-Mittel.woff2') format('woff2'),
+         url('./fonts/ApfelGrotezk-Mittel.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'Bianco';
+    font-style: normal;
+    font-weight: normal;
+    font-display: swap;
+    src: url('./fonts/BiancoSerifTrial-Regular.woff2') format('woff2'),
+         url('./fonts/BiancoSerifTrial-Regular.woff') format('woff');
+}
+
+:root {
+    --primary-color: #FF7B00;
+    --secondary-color: #00B462;
+    --accent-color: #C7B4F5;
+    --text-dark: #0C0C0C;
+    --text-light: #666666;
+    --border-color: #E5E5E5;
+    --spacing-unit: 1rem;
+    --font-family: 'Apfel mittel', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-secondary: 'Bianco', Georgia, serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    color: var(--text-dark);
+    background-color: var(--accent-color); /* JID uses colored backgrounds */
+    line-height: 1.4;
+    font-size: 1.1em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family);
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 calc(var(--spacing-unit) * 2);
+}
+
+/* ===== HEADER ===== */
+.header {
+    background: var(--text-dark);
+    border-bottom: 0px solid white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 calc(var(--spacing-unit) * 2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: calc(var(--spacing-unit) * 0.5);
+    font-family: var(--font-family);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+.logo-circle {
+    width: 48px;
+    height: 48px;
+    background: url('media/JID-logo-white.png') no-repeat center;
+    background-size: contain;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-text {
+    color: white;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: calc(var(--spacing-unit) * 2);
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: white;
+    font-family: var(--font-family);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-menu a:hover {
+    color: var(--primary-color);
+}
+
+/* ===== HERO ===== */
+.hero {
+    background-image: url('media/JID26-–-CORVO-03.png');
+    background-size: relative;
+    background-position: center;
+    background-color: var(--secondary-color);
+    position: relative;
+    padding: calc(var(--spacing-unit) * 8) 0;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--text-dark);
+    opacity: 0.44;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 800px;
+    padding: 0 calc(var(--spacing-unit) * 2);
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-family: var(--font-family);
+    font-size: 5rem;
+    font-weight: normal;
+    color: white;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.hero-title span {
+    display: block;
+    color: white;
+}
+
+.hero-subtitle {
+    font-family: var(--font-secondary);
+    font-size: 1.8rem;
+    color: white;
+    margin-bottom: calc(var(--spacing-unit) * 1);
+    font-weight: normal;
+}
+
+.festival-info {
+    font-size: 1.2rem;
+    color: white;
+    font-family: var(--font-secondary);
+}
+
+/* ===== INTRO ===== */
+.intro {
+    padding: calc(var(--spacing-unit) * 8) 0;
+    background: var(--primary-color);
+    color: var(--text-dark);
+}
+
+.intro h2 {
+    font-size: 3.6em;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    color: var(--text-dark);
+}
+
+.intro p {
+    font-size: 1.4rem;
+    font-family: var(--font-secondary);
+    color: var(--text-dark);
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    line-height: 1.6;
+}
+
+.intro p.highlight {
+    background: transparent;
+    padding: calc(var(--spacing-unit) * 1.5);
+    border-left: 4px solid var(--text-dark);
+    font-family: var(--font-secondary);
+    font-style: italic;
+    color: var(--text-dark);
+    font-size: 1.8rem;
+    font-weight: normal;
+}
+
+/* ===== QUICK ACCESS CARDS ===== */
+.quick-access {
+    padding: calc(var(--spacing-unit) * 8) 0;
+    background: var(--text-dark);
+    color: white;
+}
+
+.quick-access h2 {
+    font-size: 3.6em;
+    margin-bottom: calc(var(--spacing-unit) * 3);
+    text-align: center;
+    color: white;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* # substitute "2" with "auto-fit" for more responsiveness */
+    gap: calc(var(--spacing-unit) * 2);
+}
+
+.card {
+    background: transparent;
+    padding: calc(var(--spacing-unit) * 3);
+    border-radius: 4px;
+    text-decoration: none;
+    border: 1px solid white;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+    transform: translateY(-4px);
+}
+
+.card h3 {
+    font-size: 1.6rem;
+    color: white;
+    margin-bottom: calc(var(--spacing-unit) * 1);
+}
+
+.card:hover h3, .card:hover p {
+    color: var(--text-dark);
+}
+
+.card p {
+    font-family: var(--font-secondary);
+    color: white;
+    font-size: 1.2rem;
+}
+
+/* ===== PRINCIPLES ===== */
+.principles {
+    padding: calc(var(--spacing-unit) * 8) 0;
+    background: var(--tertiary-color);
+    color: var(--text-dark);
+}
+
+.principles h2 {
+    font-size: 3.6em;
+    margin-bottom: calc(var(--spacing-unit) * 4);
+    text-align: center;
+    color: var(--text-dark);
+}
+
+.principles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: calc(var(--spacing-unit) * 3);
+}
+
+.principle {
+    text-align: center;
+    padding: calc(var(--spacing-unit) * 2);
+}
+
+.principle-icon {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+}
+
+.principle h3 {
+    font-size: 1.8rem;
+    margin-bottom: calc(var(--spacing-unit) * 1);
+    color: var(--text-dark);
+}
+
+.principle p {
+    font-family: var(--font-secondary);
+    color: var(--text-dark);
+    font-size: 1.2rem;
+}
+
+/* ===== PAGE SECTIONS ===== */
+.page-hero {
+    background-image: url("https://jazzisdeadfestival.it/wp-content/uploads/2026/03/DJI_0124-3.webp");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    padding: calc(var(--spacing-unit) * 10) 0;
+    margin-bottom: 0;
+    min-height: 40vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-hero::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: var(--text-dark);
+    opacity: 0.47;
+    z-index: 1;
+}
+
+.page-hero .container {
+    position: relative;
+    z-index: 2;
+}
+
+.page-hero h1 {
+    font-size: 4rem;
+    color: white;
+    margin-bottom: calc(var(--spacing-unit) * 0.5);
+    font-weight: normal;
+}
+
+.page-hero p {
+    font-family: var(--font-secondary);
+    font-size: 1.6rem;
+    color: white;
+    opacity: 1;
+}
+
+.page-content {
+    background: transparent;
+    padding: calc(var(--spacing-unit) * 6) 0;
+    min-height: calc(100vh - 300px);
+}
+
+.page-content h2 {
+    font-size: 3.2em;
+    margin-top: calc(var(--spacing-unit) * 4);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    color: var(--text-dark);
+    border-bottom: 1px solid var(--text-dark);
+    padding-bottom: calc(var(--spacing-unit) * 1);
+    display: block;
+}
+
+.page-content h3 {
+    font-size: 2rem;
+    margin-top: calc(var(--spacing-unit) * 3);
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    color: var(--text-dark);
+}
+
+.page-content p {
+    font-family: var(--font-secondary);
+    font-size: 1.2rem;
+    margin-bottom: calc(var(--spacing-unit) * 1.5);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.page-content a {
+    color: var(--primary-color);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    font-family: var(--font-family);
+    text-transform: uppercase;
+}
+
+.page-content a:hover {
+    color: var(--text-dark);
+    text-decoration-color: var(--text-dark);
+}
+
+.glossary-item {
+    background: transparent;
+    padding: calc(var(--spacing-unit) * 1.5);
+    margin-bottom: calc(var(--spacing-unit) * 2);
+    border-left: 2px solid var(--text-dark);
+}
+
+.glossary-item strong {
+    color: var(--text-dark);
+    font-size: 1.8rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: calc(var(--spacing-unit) * 0.5);
+}
+
+.task-list {
+    list-style: none;
+    margin-bottom: calc(var(--spacing-unit) * 2);
+}
+
+.task-list li {
+    font-family: var(--font-secondary);
+    font-size: 1.2rem;
+    padding: calc(var(--spacing-unit) * 1) 0;
+    padding-left: calc(var(--spacing-unit) * 2.5);
+    position: relative;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.task-list li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--text-dark);
+    font-weight: bold;
+    font-size: 1.4rem;
+}
+
+.warning-box {
+    background: var(--text-dark);
+    border: none;
+    color: white;
+    padding: calc(var(--spacing-unit) * 2);
+    border-radius: 0;
+    margin: calc(var(--spacing-unit) * 3) 0;
+}
+
+.warning-box strong {
+    color: var(--primary-color);
+    font-family: var(--font-family);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.info-box {
+    background: white;
+    border: 1px solid var(--text-dark);
+    color: var(--text-dark);
+    padding: calc(var(--spacing-unit) * 2);
+    border-radius: 0;
+    margin: calc(var(--spacing-unit) * 3) 0;
+}
+
+.info-box strong {
+    color: var(--secondary-color);
+    font-family: var(--font-family);
+    font-size: 1.4rem;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    margin: calc(var(--spacing-unit) * 3) 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: transparent;
+    font-family: var(--font-secondary);
+    font-size: 1.1rem;
+}
+
+th {
+    background: var(--text-dark);
+    color: white;
+    padding: calc(var(--spacing-unit) * 1.5);
+    text-align: left;
+    font-weight: normal;
+    font-family: var(--font-family);
+    text-transform: uppercase;
+    font-size: 1.2rem;
+}
+
+td {
+    padding: calc(var(--spacing-unit) * 1.5);
+    border-bottom: 1px solid var(--text-dark);
+}
+
+tr:hover {
+    background: rgba(255,255,255,0.5);
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background: var(--text-dark);
+    color: white;
+    padding: calc(var(--spacing-unit) * 6) 0;
+    text-align: center;
+    margin-top: 0;
+}
+
+.footer p {
+    font-family: var(--font-secondary);
+    margin-bottom: calc(var(--spacing-unit) * 1);
+    font-size: 1.1rem;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .nav-menu {
+        gap: calc(var(--spacing-unit) * 1);
+        font-size: 0.85rem;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.4rem;
+    }
+
+    .page-hero h1 {
+        font-size: 2.8rem;
+    }
+
+    .page-content h2 {
+        font-size: 2.4rem;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .principles-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-menu {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+    }
+
+    .principles-grid {
+        grid-template-columns: 1fr;
+    }
+}
